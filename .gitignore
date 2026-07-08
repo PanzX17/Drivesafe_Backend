@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Database
+*.sqlite3
+*.db
+
+# MediaPipe model file (it's 3.5MB, can be ignored or included, but since it's a model file let's include it for easier deployment unless it's too big. 3MB is fine for GitHub. So I won't ignore it.)
+# face_landmarker.task
+
+# Word documents (optional, but probably shouldn't be in the source code repo unless intended)
+*.docx

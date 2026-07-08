@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Statistik EAR{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Statistik & Analitik</h1>
+    <p class="text-muted">Pantau nilai EAR (Eye Aspect Ratio) secara real-time dan sesuaikan ambang batas (threshold).</p>
+</div>
+
+<!-- STATS CARDS -->
+<div class="stats-grid">
+    <div class="card stat-card" id="stat-detections">
+        <div class="stat-icon bg-blue-light text-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            </svg>
+        </div>
+        <div class="stat-info">
+            <span class="stat-value" id="total-detections">0</span>
+            <span class="stat-label">Deteksi Hari Ini</span>
+        </div>
+    </div>
+
+    <div class="card stat-card" id="stat-duration">
+        <div class="stat-icon bg-orange-light text-orange">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+            </svg>
+        </div>
+        <div class="stat-info">
+            <span class="stat-value" id="max-duration">0.0s</span>
+            <span class="stat-label">Durasi Terlama</span>
+        </div>
+    </div>
+
+    <div class="card stat-card" id="stat-emergency">
+        <div class="stat-icon bg-red-light text-red">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+            </svg>
+        </div>
+        <div class="stat-info">
+            <span class="stat-value" id="active-emergencies">0</span>
+            <span class="stat-label">Darurat Aktif</span>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <!-- EAR CHART -->
+    <div class="card chart-card">
+        <div class="card-header">
+            <h3>Grafik EAR Real-Time</h3>
+            <div class="ear-value text-blue" id="ear-display" style="font-weight: 600;">
+                <span id="ear-number">0.00</span>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="earChart"></canvas>
+        </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="card settings-card">
+        <div class="card-header">
+            <h3>Pengaturan Sistem</h3>
+        </div>
+        <div class="settings-form">
+            <div class="setting-item">
+                <label for="setting-ear">Ambang Batas (Threshold) EAR</label>
+                <div class="setting-input-group">
+                    <input type="range" id="setting-ear" min="0.10" max="0.35" step="0.01" value="0.22">
+                    <span class="setting-value" id="setting-ear-val">0.22</span>
+                </div>
+            </div>
+            <div class="setting-item">
+                <label for="setting-microsleep">Batas Waktu Mengantuk (s)</label>
+                <div class="setting-input-group">
+                    <input type="range" id="setting-microsleep" min="1.0" max="5.0" step="0.5" value="2.0">
+                    <span class="setting-value" id="setting-microsleep-val">2.0</span>
+                </div>
+            </div>
+            <div class="setting-item">
+                <label for="setting-severe">Batas Darurat (s)</label>
+                <div class="setting-input-group">
+                    <input type="range" id="setting-severe" min="3.0" max="10.0" step="0.5" value="5.0">
+                    <span class="setting-value" id="setting-severe-val">5.0</span>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="btn-save-settings" onclick="saveSettings()" style="margin-top: 10px;">
+                Simpan Pengaturan
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}
